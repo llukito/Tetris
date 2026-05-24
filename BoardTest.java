@@ -5,13 +5,6 @@ public class BoardTest extends TestCase {
 	Board b;
 	Piece pyr1, pyr2, pyr3, pyr4, s, sRotated;
 
-	// This shows how to build things in setUp() to re-use
-	// across tests.
-	
-	// In this case, setUp() makes shapes,
-	// and also a 3X6 board, with pyr placed at the bottom,
-	// ready to be used by tests.
-	
 	protected void setUp() throws Exception {
 		b = new Board(3, 6);
 		
@@ -26,7 +19,6 @@ public class BoardTest extends TestCase {
 		b.place(pyr1, 0, 0);
 	}
 	
-	// Check the basic width/height/max after the one placement
 	public void testSample1() {
 		assertEquals(1, b.getColumnHeight(0));
 		assertEquals(2, b.getColumnHeight(1));
@@ -39,7 +31,6 @@ public class BoardTest extends TestCase {
 		assertEquals(0, b.getRowWidth(5));
 	}
 	
-	// Place sRotated into the board, then check some measures
 	public void testSample2() {
 		b.commit();
 		int result = b.place(sRotated, 1, 1);
@@ -50,10 +41,6 @@ public class BoardTest extends TestCase {
 		assertEquals(4, b.getMaxHeight());
 	}
 	
-	// Makre  more tests, by putting together longer series of 
-	// place, clearRows, undo, place ... checking a few col/row/max
-	// numbers that the board looks right after the operations.
-
 	public void testOutOfBounds() {
 		b.commit();
 		assertEquals(Board.PLACE_OUT_BOUNDS, b.place(pyr1, 1, 4));
@@ -144,8 +131,6 @@ public class BoardTest extends TestCase {
 		try {
 			b.place(pyr1, 0, 0);
 			fail("Should have thrown RuntimeException for uncommitted place");
-			// this line drops the line coverage of PieceTest.java, but
-			// we still need to keep it to make sure the exception is thrown
 		} catch (RuntimeException e) {
 			assertEquals("place commit problem", e.getMessage());
 		}

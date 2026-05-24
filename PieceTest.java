@@ -2,17 +2,7 @@ import junit.framework.TestCase;
 
 import java.util.*;
 
-/*
-  Unit test for Piece class -- starter shell.
- */
 public class PieceTest extends TestCase {
-	// You can create data to be used in the your
-	// test cases like this. For each run of a test method,
-	// a new PieceTest object is created and setUp() is called
-	// automatically by JUnit.
-	// For example, the code below sets up some
-	// pyramid and s pieces in instance variables
-	// that can be used in tests.
 	private Piece pyr1, pyr2, pyr3, pyr4;
 	private Piece s, sRotated;
 	private Piece s2, s2Rotated;
@@ -24,7 +14,6 @@ public class PieceTest extends TestCase {
 	protected void setUp() throws Exception {
 		super.setUp();
 
-		// 4-state piece
 		pyr1 = new Piece(Piece.PYRAMID_STR);
 		pyr2 = pyr1.computeNextRotation();
 		pyr3 = pyr2.computeNextRotation();
@@ -49,15 +38,10 @@ public class PieceTest extends TestCase {
 		l2Rotated = l2.computeNextRotation();
 	}
 	
-	// Here are some sample tests to get you started
-	
 	public void testSampleSize() {
-		// Check size of pyr piece
 		assertEquals(3, pyr1.getWidth());
 		assertEquals(2, pyr1.getHeight());
 		
-		// Now try after rotation
-		// Effectively we're testing size and rotation code here
 		assertEquals(2, pyr2.getWidth());
 		assertEquals(3, pyr2.getHeight());
 
@@ -83,10 +67,7 @@ public class PieceTest extends TestCase {
 	}
 	
 	
-	// Test the skirt returned by a few pieces
 	public void testSampleSkirt() {
-		// Note must use assertTrue(Arrays.equals(... as plain .equals does not work
-		// right for arrays.
 		assertTrue(Arrays.equals(new int[] {0, 0, 0}, pyr1.getSkirt()));
 		assertTrue(Arrays.equals(new int[] {1, 0, 1}, pyr3.getSkirt()));
 		
@@ -107,10 +88,8 @@ public class PieceTest extends TestCase {
 	}
 
 	public void testEquals() {
-		// self equality
 		assertTrue(pyr1.equals(pyr1));
 
-		// same shape, different object
 		Piece pyrCopy = new Piece(Piece.PYRAMID_STR);
 		assertTrue(pyr1.equals(pyrCopy));
 
@@ -168,10 +147,7 @@ public class PieceTest extends TestCase {
 		try {
 			new Piece("0 0  0 1  0 2  oops 3");
 
-			// line above should throw an exception
 			fail("Expected a RuntimeException when parsing a bad string");
-			// also this line drops the line coverage of PieceTest.java, but
-			// we still need to keep it to make sure the exception is thrown
 
 		} catch (RuntimeException e) {
 			assertTrue(e.getMessage().startsWith("Could not parse x,y string:"));
